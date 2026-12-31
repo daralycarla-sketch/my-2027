@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MY 2027 — Becoming Her</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MY 2027"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#101A33"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Application de suivi personnel pour l'année 2027, en français. On y coche ses habitudes, note ses objectifs, études, langues, projets, finances et lectures, et suit sa progression. Thème sombre bleu nuit, vert forêt et bordeaux.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101A33;--card:#1a2745;--line:#8292A8;--mute:#AEB9C8;--ink:#F4F0E8;--slate:#34445E;--grey:#8292A8;--mist:#DCE5EF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Karla',sans-serif}
+h1,h2,h3{font-family:'Playfair Display',serif;margin:0 0 8px;line-height:1.1}h2{font-size:30px}h3{font-size:21px}
+main{max-width:760px;margin:auto;padding:14px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px;z-index:5;border-bottom:1px solid var(--line)}
+button,input,select,textarea,.btn{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}button.on,.go{background:var(--slate);border-color:var(--slate)}
+nav button{white-space:nowrap}:focus-visible{outline:2px solid var(--grey)}
+input,select,textarea{width:100%}textarea{min-height:64px}label{display:block;margin:7px 0;color:var(--mute);font-size:13px}
+.c{background:var(--card);border-radius:18px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(135deg,var(--slate),var(--card) 55%,var(--slate));border:1px solid var(--line);border-radius:90px 90px 18px 18px;text-align:center;padding:34px 16px}
+.hero h1{font-size:54px}.hero em{font:italic 500 28px 'Playfair Display',serif;display:block}
+.bar{height:10px;background:var(--bg);border-radius:9px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:var(--grey)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ck{display:flex;gap:10px;align-items:center;margin:7px 0;color:var(--ink);font-size:15px}.ck input{width:21px;height:21px;accent-color:var(--grey)}
+.mut{color:var(--mute);font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}.cal span{padding:4px;border-radius:7px}.cal .a{background:var(--slate)}.cal .t{outline:1px solid var(--ink)}
+.cover{width:54px;height:76px;border-radius:3px 9px 9px 3px;border-left:5px solid #0006;display:flex;align-items:center;justify-content:center;font:600 24px 'Playfair Display',serif}
+#fx{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:20}#fx span{position:absolute;top:-30px;font-size:24px;animation:f 2s ease-in forwards}
+@keyframes f{to{transform:translateY(105vh) rotate(300deg)}}@media(prefers-reduced-motion:reduce){#fx{display:none}}
+#msg{position:fixed;bottom:0;left:0;right:0;text-align:center;background:var(--slate);padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:none;z-index:21}
+
+.c{border-radius:4px 26px 4px 26px;box-shadow:0 10px 24px #0005}
+.paper,section.c{--ink:#101A33;--mute:#34445E;--bg:#fff9;background:#F4F0E8;color:#101A33;position:relative}
+.mist,section.c:nth-of-type(even){--ink:#101A33;--mute:#34445E;--bg:#fff9;background:var(--mist);color:#101A33}
+.paper:before,section.c:before{content:"";position:absolute;top:-8px;left:38%;width:90px;height:18px;background:#8292A8aa;transform:rotate(-3deg)}
+button.on,.go{color:#F4F0E8}.hand{font:600 23px Caveat,cursive}
+.cover-p{display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px;border-bottom:1px solid var(--line);padding:22px 4px 10px}.cover-p h1{font-size:40px}.cover-p svg{width:96px}
+.hero{border-radius:160px 160px 6px 6px;background:var(--mist);color:#101A33;padding:52px 16px 20px;border:6px double #8292A8}.hero h1{font-size:64px;letter-spacing:-2px}
+.collage{display:flex;justify-content:center;margin-top:8px}.collage img{width:31%;height:120px;object-fit:cover;border:6px solid #fff;transform:rotate(-4deg)}.collage img:nth-child(2){transform:rotate(3deg)}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:start}
+.ring{width:110px;height:110px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(#34445E calc(var(--p)*1%),#AEB9C8 0)}.ring b{background:#F4F0E8;border-radius:50%;width:84px;height:84px;display:grid;place-items:center;font:700 24px 'Playfair Display'}
+.year{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;text-align:center;font-size:11px}.year span{border:1px solid var(--line);padding:9px 0;border-radius:20px 20px 3px 3px}
+.cal button{padding:4px 0;border:0;background:none}.cal button.a{background:#AEB9C8;color:#101A33}.cal button.t{outline:2px solid var(--ink)}
+.board,section[data-k=books] .list,section[data-k=products] .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.board .c{background:#fff;color:#101A33;--ink:#101A33;--mute:#34445E;--bg:#eef;padding:10px;transform:rotate(-1.5deg);overflow-wrap:anywhere}.board .c:nth-child(even){transform:rotate(2deg);background:var(--mist)}.board .c:nth-child(3n){grid-column:span 2}
+img.pic{width:100%;max-height:260px;object-fit:cover}section[data-k=verses] .c{background:repeating-linear-gradient(#fff 0 26px,#DCE5EF 27px);color:#101A33;--ink:#101A33;--mute:#34445E}
+section[data-k=people] .c,section[data-k=preach] .c{border-left:8px double #8292A8}
+.badge{display:inline-block;width:100px;min-height:100px;border-radius:50%;border:3px double #34445E;text-align:center;padding:14px 6px;margin:4px;font-size:12px}.badge.off{opacity:.45;border-style:dashed}
+@media(max-width:420px){.duo{grid-template-columns:1fr}}
+@media(min-width:700px){main{max-width:960px}body{font-size:17px}}
+</style></head><body>
+<nav id="nav"></nav><main id="m"></main><div id="fx"></div><div id="msg" role="status"></div>
+<script>if (!Array.prototype.flatMap) Array.prototype.flatMap = function(f) {
+  return [].concat.apply([], this.map(f));
+};
+</script>
+<script>const KEY = "my2027";
+let S = { c: {}, d: {}, cfg: { dev: "HTG", jour: 1, mois: 30 } }, ok = true;
+try {
+  const r = localStorage.getItem(KEY);
+  if (r) S = Object.assign(S, JSON.parse(r));
+} catch (e) {
+}
+let db = null, ready = false, mo = 0, sel = null, cat = "";
+const openDB = () => new Promise((y, n) => {
+  const q = indexedDB.open(KEY, 1);
+  q.onupgradeneeded = () => q.result.createObjectStore("s");
+  q.onsuccess = () => y(q.result);
+  q.onerror = n;
+});
+const fail = () => toast("Sauvegarde impossible : exporte tes données.");
+const save = () => {
+  if (!ready) return;
+  try {
+    if (db) {
+      const t = db.transaction("s", "readwrite");
+      t.objectStore("s").put(S, "S");
+      t.onabort = fail;
+    } else localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (e) {
+    fail();
+  }
+};
+const iso = (d = /* @__PURE__ */ new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const esc = (s) => String(s != null ? s : "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const C = (k) => S.c[k] || (S.c[k] = []);
+const pct = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
+const bar = (p) => '<div class="bar"><i style="width:'.concat(p, '%"></i></div>');
+const st = "Statut:s=À faire|En cours|Terminé", CATS = "Foi|Études|Langues|Carla Paper|Finances|Croissance|Santé|Relations|Loisirs|Challenges";
+const lang = ["Élément", "Domaine:s=Vocabulaire|Expression|Grammaire|Exercice|Prononciation|Oral|Compréhension|Lecture|Écriture|Ressource", "Traduction / notes:a", "Lien", "Statut:s=À apprendre|En révision|Maîtrisé"];
+const T = {
+  habits: ["Habitudes", ["Nom", "Type:s=Spirituel|À construire|À abandonner", "Fréquence:s=Quotidienne|Hebdomadaire|Mensuelle"]],
+  goals: ["Mes objectifs et priorités", ["Objectif", "Catégorie:s=" + CATS, "Priorité:s=Grande|Normale", "Étapes:p", st]],
+  bible: ["Lecture biblique", ["Livre:b", "Chapitres (ex. 1-3,5)", "Date:d", "Passage étudié", "Notes:a"]],
+  verses: ["Mémoriser les versets", ["Référence (ex. Jean 3:16)", "Verset:a", "Appris le:d", "Réviser le:d", "Notes:a", "Statut:s=À apprendre|En cours|Mémorisé"]],
+  music: ["Adoration et musique", ["Titre", "Artiste", "Type:s=Favori|À découvrir|Pour ma playlist|Enseignement marquant", "Lien YouTube ou Spotify"]],
+  preach: ["Prédications et études", ["Sujet", "Date:d", "Références", "Ce que j’ai appris:a", "Questions à approfondir:a"]],
+  evan: ["Évangélisation et enseignement", ["Activité ou sujet", "Type:s=Évangélisation|Sujet préparé|Enseignement à donner", "Date:d", "Notes:a", st]],
+  dance: ["Danse prophétique", ["Séance ou chant", "Date:d", "Chorégraphie apprise", "Progrès:a", "À améliorer:a"]],
+  grades: ["Notes", ["Matière", "Note /100:n", "Cible:s=60|80|90|100", "Date:d"]],
+  school: ["Examens, devoirs, chapitres", ["Titre", "Matière", "Type:s=Examen|Devoir|Chapitre", "Date limite:d", st]],
+  certs: ["Certificats", ["Formation", "Plateforme", "Début:d", "Fin:d", "Lien du certificat", "Statut:s=Prévue|En cours|Certificat obtenu", "Photo du certificat:i"]],
+  en: ["Anglais", lang],
+  ko: ["Coréen", lang],
+  projects: ["Mes projets", ["Nom", "Description:a", "Début:d", "Lancement prévu:d", "Étapes:p", "Notes:a", st]],
+  content: ["Planning de contenu", ["Idée de vidéo", "Sujet", "Plateforme:s=TikTok|Instagram", "Date:d", "Légende:a", "Hashtags", "Lien", "Statut:s=Idée|En préparation|Publié"]],
+  products: ["Produits", ["Produit", "Ventes:n", "Améliorations:a", "Statut:s=En création|Terminé|Publié", "Prix:n"]],
+  site: ["Mon site Internet", ["Étape", st]],
+  biz: ["Objectifs business", ["Objectif", "Période:s=Mensuel|Annuel", st]],
+  money: ["Revenus, dépenses, épargne", ["Libellé", "Montant:n", "Type:s=Revenu|Dépense|Épargne", "Catégorie:s=Mes petits plaisirs|Vêtements|Beauté|Épargne|Projets|Autre", "Date:d"]],
+  buys: ["Épargne et achats visés", ["Objectif", "Montant visé:n", "Déjà mis de côté:n"]],
+  sleep: ["Sommeil", ["Date:d", "Coucher:h", "Réveil:h", "Qualité:s=1|2|3|4|5", "Observations:a"]],
+  well: ["Bien-être", ["Date:d", "Énergie:s=1|2|3|4|5", "Humeur:s=Sereine|Joyeuse|Fatiguée|Stressée|Triste", "Migraine:s=Non|Légère|Forte", "Douleurs menstruelles:s=Non|Légères|Fortes", "Bien-être général et notes:a"]],
+  people: ["Rencontres et réseau", ["Nom ou événement", "Type:s=Rencontre|Événement|Contact à garder|Opportunité|Conseil reçu", "Date:d", "Notes:a"]],
+  books: ["Ma bibliothèque", ["Titre", "Auteur", "Genre", "Début:d", "Fin:d", "Pages:n", "Notes:a", "Citation préférée:a", "Statut:s=À lire|En cours|Lu", "Couverture:i"]],
+  disc: ["Découvertes et passions", ["Découverte", "Notes:a", "Date:d"]],
+  chal: ["Challenge Accepted", ["Titre", "Description:a", "Objectif", "Début:d", "Fin:d", "Durée:s=7|14|21|30", "Étapes:p"]],
+  rem: ["Mes rappels", ["Texte", "Heure:h", "Jours:s=Tous les jours|Semaine|Week-end|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche", "Catégorie:s=Foi|Études|Langues|Carla Paper|Bien-être|Objectifs", "Actif:s=Oui|Non"]],
+  review: ["Bilan mensuel", ["Mois (ex. janvier)", "Accomplissements:a", "Ce que j’ai appris:a", "Objectifs terminés:a", "Habitudes développées:a", "Difficultés:a", "À améliorer:a", "Gratitude:a", "Objectifs du mois suivant:a", "Plus belles victoires:a"]],
+  vision: ["Mon vision board", ["Titre ou mot", "Type:s=Image|Citation|Objectif|Mot inspirant|Illustration", "Catégorie:s=" + CATS, "Image:i", "Texte:a"]],
+  wins: ["Mes petites victoires", ["Victoire", "Date:d"]],
+  brand: ["Brand Studio", ["Nom", "Type:s=Identité visuelle|Idée|Inspiration|Collection", "Image:i", "Notes:a"]],
+  moments: ["Moments marquants de l’année", ["Moment ou découverte", "Date:d", "Pourquoi il compte:a"]]
+};
+const P = [["home", "✦ Accueil", []], ["vision", "❖ Vision", []], ["god", "✝ Walk with God", ["bible", "verses", "music", "preach", "evan", "dance"]], ["school", "🎓 Études", ["grades", "school", "certs"]], ["lang", "🗣 Langues", ["en", "ko"]], ["paper", "✂ Carla Paper", ["brand", "projects", "content", "products", "site", "biz"]], ["money", "◈ Finances", ["money", "buys"]], ["grow", "🌿 Croissance", ["habits", "goals"]], ["health", "☾ Santé", ["sleep", "well"]], ["social", "☕ Relations", ["people"]], ["books", "📚 Explorer", ["books", "disc"]], ["chal", "⚑ Challenges", ["chal"]], ["rem", "🔔 Rappels", ["rem"]], ["stats", "★ Progrès", ["review", "moments"]], ["data", "⚙ Données", []]];
+const BB = "Genèse 50,Exode 40,Lévitique 27,Nombres 36,Deutéronome 34,Josué 24,Juges 21,Ruth 4,1 Samuel 31,2 Samuel 24,1 Rois 22,2 Rois 25,1 Chroniques 29,2 Chroniques 36,Esdras 10,Néhémie 13,Esther 10,Job 42,Psaumes 150,Proverbes 31,Ecclésiaste 12,Cantique 8,Ésaïe 66,Jérémie 52,Lamentations 5,Ézéchiel 48,Daniel 12,Osée 14,Joël 3,Amos 9,Abdias 1,Jonas 4,Michée 7,Nahum 3,Habacuc 3,Sophonie 3,Aggée 2,Zacharie 14,Malachie 4,Matthieu 28,Marc 16,Luc 24,Jean 21,Actes 28,Romains 16,1 Corinthiens 16,2 Corinthiens 13,Galates 6,Éphésiens 6,Philippiens 4,Colossiens 4,1 Thessaloniciens 5,2 Thessaloniciens 3,1 Timothée 6,2 Timothée 4,Tite 3,Philémon 1,Hébreux 13,Jacques 5,1 Pierre 5,2 Pierre 3,1 Jean 5,2 Jean 1,3 Jean 1,Jude 1,Apocalypse 22".split(",").map((x) => {
+  const i = x.lastIndexOf(" ");
+  return [x.slice(0, i), +x.slice(i + 1)];
+});
+function seed() {
+  if (!S.seed) {
+    ["Prier le matin", "Prendre un moment d’adoration", "Lire ma Bible", "Étudier un passage", "Mémoriser un verset", "Réviser mes versets", "Écouter un enseignement", "Silence avec Dieu", "Découvrir un artiste chrétien", "Écouter de la musique chrétienne"].forEach((n, i) => C("habits").push({ id: "s" + i, v: [n, "Spirituel", "Quotidienne"], ok: {} }));
+    [["Bonjour Daraly ! N’oublie pas ton moment avec Dieu.", "07:00", "Foi"], ["As-tu pris le temps de lire ta Bible aujourd’hui ?", "20:00", "Foi"], ["Apprends cinq nouveaux mots en anglais.", "17:00", "Langues"]].forEach((r, i) => C("rem").push({ id: "r" + i, v: [r[0], r[1], "Tous les jours", r[2], "Oui"], ok: {} }));
+    S.seed = 1;
+    save();
+  }
+}
+let page = "home", edit = null, del = null, quiz = null;
+const f = (k, x, l) => x.v[T[k][1].findIndex((s) => s.split(":")[0] === l)];
+const steps = (k, x) => {
+  let a = String(f(k, x, "Étapes") || "").split("\n").filter((s) => s.trim());
+  if (k === "chal" && !a.length) a = Array.from({ length: +f(k, x, "Durée") || 7 }, (_, i) => "Jour " + (i + 1));
+  return a;
+};
+const prog = (k, x) => {
+  const a = steps(k, x);
+  return a.length ? pct(a.filter((_, i) => x.ok[i]).length, a.length) : null;
+};
+const DONE = ["Terminé", "Mémorisé", "Certificat obtenu", "Maîtrisé", "Publié", "Lu"];
+const isDone = (k, x) => k === "chal" ? prog(k, x) === 100 : x.v.some((v, i) => T[k][1][i].startsWith("Statut") && DONE.includes(v));
+const day = () => S.d[iso()] || (S.d[iso()] = {});
+const hit = (id, d) => {
+  var _a;
+  return !!((_a = S.d[d]) == null ? void 0 : _a[id]);
+};
+function streak(id) {
+  let n = 0, d = /* @__PURE__ */ new Date();
+  if (!hit(id, iso(d))) d.setDate(d.getDate() - 1);
+  while (hit(id, iso(d))) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+const lastN = (id, n) => [...Array(n)].filter((_, i) => {
+  const d = /* @__PURE__ */ new Date();
+  d.setDate(d.getDate() - i);
+  return hit(id, iso(d));
+}).length;
+const checks = (types) => C("habits").filter((h) => types.includes(h.v[1])).map((h) => '<label class="ck"><input type="checkbox" data-h="'.concat(h.id, '" ').concat(hit(h.id, iso()) ? "checked" : "", "><span>").concat(esc(h.v[0]), '<br><span class="mut">✦ ').concat(streak(h.id), " j · ").concat(lastN(h.id, 7), "/7 jours · ").concat(lastN(h.id, 30), "/30 jours</span></span></label>")).join("") || '<p class="mut">Ajoute une habitude dans « Croissance ».</p>';
+function chaps() {
+  const m = {};
+  C("bible").forEach((x) => String(x.v[1]).split(",").forEach((p) => {
+    const [a, b] = p.split("-").map(Number);
+    for (let i = a; i > 0 && i <= Math.min(b || a, 150); i++) m[x.v[0] + " " + i] = x.v[2];
+  }));
+  return m;
+}
+const chart = (a, max) => a.length ? a.map(([l, v]) => '<div class="mut">'.concat(esc(l), " : ").concat(Math.round(v * 10) / 10, "</div>").concat(bar(pct(v, max)))).join("") : '<p class="mut">Le graphique apparaîtra avec tes premières données.</p>';
+const sum = (a, fn) => a.reduce((t, x) => t + (+fn(x) || 0), 0);
+function group(k, key, val) {
+  const g = {};
+  C(k).forEach((x) => (g[key(x)] = g[key(x)] || []).push(+val(x) || 0));
+  return g;
+}
+const avg = (g) => Object.entries(g).map(([l, a]) => [l, a.reduce((x, y) => x + y, 0) / a.length]);
+function extra(k) {
+  if (k === "bible") {
+    const m = chaps(), v = Object.values(m), n = BB.reduce((t, b) => t + b[1], 0), r = Object.keys(m).filter((c) => BB.some(([b, z]) => c.startsWith(b + " ") && +c.slice(b.length + 1) <= z)).length;
+    return "<p>".concat(v.length, " chapitres lus · ").concat(new Set(C("bible").map((x) => x.v[0])).size, ' livres étudiés</p><div class="mut">Toute la Bible : ').concat(r, "/").concat(n, "</div>").concat(bar(pct(r, n)), '<div class="mut">Aujourd’hui : ').concat(v.filter((d) => d === iso()).length, "/").concat(S.cfg.jour, " · Ce mois : ").concat(v.filter((d) => d == null ? void 0 : d.startsWith(iso().slice(0, 7))).length, "/").concat(S.cfg.mois, '</div><div class="row"><label>Objectif par jour<input type="number" data-cfg="jour" value="').concat(S.cfg.jour, '"></label><label>Objectif par mois<input type="number" data-cfg="mois" value="').concat(S.cfg.mois, '"></label></div>').concat(cal(C("bible").map((x) => x.v[2])));
+  }
+  if (k === "verses" || k === "en" || k === "ko") {
+    const q = quiz && quiz.k === k && C(k).find((x) => x.id === quiz.id);
+    return '<button data-quiz="'.concat(k, '">Lancer un quiz</button>').concat(q ? '<div class="c" style="background:var(--slate)"><p>'.concat(esc(quiz.front), "</p>").concat(quiz.show ? "<p><b>".concat(esc(quiz.back), "</b></p>") : "<button data-show>Voir la réponse</button>", "</div>") : "").concat(k !== "verses" ? '<p class="mut">'.concat(C(k).filter((x) => isDone(k, x)).length, " maîtrisés · ").concat(Object.keys(S.d).filter((d) => S.d[d][k]).length, ' jours d’apprentissage</p><label class="ck"><input type="checkbox" data-h="').concat(k, '" ').concat(hit(k, iso()) ? "checked" : "", ">J’ai pratiqué aujourd’hui (").concat(lastN(k, 7), "/7 cette semaine, ").concat(lastN(k, 30), "/30 jours)</label>") : "");
+  }
+  if (k === "grades") {
+    const a = avg(group(k, (x) => x.v[0], (x) => x.v[1]));
+    return a.length ? "<p>Moyenne des matières : <b>".concat(Math.round(sum(a, (x) => x[1]) / a.length), "/100</b></p>").concat(chart(a, 100), '<p class="mut">').concat([60, 80, 90, 100].map((t) => "".concat(t === 60 ? "Plus de 60" : t + " et plus", " : ").concat(a.filter((x) => t === 60 ? x[1] > 60 : x[1] >= t).length, "/").concat(a.length)).join(" · "), "</p>") : "";
+  }
+  if (k === "money") {
+    const t = (y) => sum(C(k).filter((x) => x.v[2] === y), (x) => x.v[1]), d = esc(S.cfg.dev);
+    const c = {}, mo2 = {};
+    C(k).forEach((x) => {
+      if (x.v[2] === "Dépense") c[x.v[3]] = (c[x.v[3]] || 0) + (+x.v[1] || 0);
+      const m = (x.v[4] || "sans date").slice(0, 7);
+      mo2[m] = (mo2[m] || 0) + (x.v[2] === "Revenu" ? 1 : -1) * (x.v[2] === "Épargne" ? 0 : +x.v[1] || 0);
+    });
+    return '<label>Devise<input data-cfg="dev" value="'.concat(d, '"></label><h3>Disponible : ').concat(t("Revenu") - t("Dépense") - t("Épargne"), " ").concat(d, "</h3><p>Revenus ").concat(t("Revenu"), " · Dépenses ").concat(t("Dépense"), " · Épargne ").concat(t("Épargne"), "</p>").concat(chart(Object.entries(c), t("Dépense")), '<p class="mut">').concat(Object.entries(mo2).sort().map(([m, v]) => "".concat(esc(m), " : revenus − dépenses = ").concat(v)).join("<br>"), "</p>");
+  }
+  if (k === "sleep") return chart(C(k).slice(-10).map((x) => {
+    const m = (s) => +s.split(":")[0] * 60 + +s.split(":")[1];
+    return [x.v[0] + " (heures)", x.v[1] && x.v[2] ? (m(x.v[2]) - m(x.v[1]) + 1440) % 1440 / 60 : 0];
+  }), 12);
+  if (k === "well") return chart(C(k).slice(-10).map((x) => [x.v[0] + " (énergie)", +x.v[1]]), 5);
+  if (k === "books") return "<p>📚 ".concat(C(k).filter((x) => isDone(k, x)).length, " livres lus</p>");
+  if (k === "chal") return "<button data-save30>Ajouter le défi d’épargne 30 jours</button>";
+  if (k === "rem") return '<p class="mut">Ces rappels s’affichent quand l’application est ouverte. Pour une vraie alerte même fermée, touche « Ajouter à Google Agenda » sur un rappel, puis enregistre l’événement.</p>';
+  return "";
+}
+function cal(dates) {
+  const n = /* @__PURE__ */ new Date(), m = new Date(n.getFullYear(), n.getMonth() + mo, 1), y = m.getFullYear(), M = m.getMonth();
+  let c = ["L", "M", "M", "J", "V", "S", "D"].map((d) => "<span>".concat(d, "</span>")).join("") + "<span></span>".repeat((m.getDay() + 6) % 7);
+  for (let i = 1; i <= new Date(y, M + 1, 0).getDate(); i++) {
+    const d = iso(new Date(y, M, i));
+    c += '<button data-day="'.concat(d, '" class="').concat(dates.includes(d) ? "a" : "", " ").concat(d === iso() ? "t" : "", '">').concat(i, "</button>");
+  }
+  return '<div class="row"><button data-mo="-1" aria-label="Mois précédent">‹</button><b>'.concat(m.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }), '</b><button data-mo="1" aria-label="Mois suivant">›</button></div><div class="cal">').concat(c, "</div>").concat(sel ? "<p>".concat(sel, " : ").concat(Object.values(S.d[sel] || {}).filter(Boolean).length, " activités cochées</p>") : "");
+}
+function gcal(x) {
+  const [t, h, j] = x.v, J = { Semaine: "MO,TU,WE,TH,FR", "Week-end": "SA,SU", Lundi: "MO", Mardi: "TU", Mercredi: "WE", Jeudi: "TH", Vendredi: "FR", Samedi: "SA", Dimanche: "SU" }, d = /* @__PURE__ */ new Date(), W = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
+  while (J[j] && !J[j].includes(W[d.getDay()])) d.setDate(d.getDate() + 1);
+  const s = iso(d).replace(/-/g, "") + "T" + (h || "08:00").replace(":", "") + "00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t) + "&dates=" + s + "/" + s + "&recur=" + encodeURIComponent("RRULE:" + (J[j] ? "FREQ=WEEKLY;BYDAY=" + J[j] : "FREQ=DAILY"));
+}
+function input(s, v, i) {
+  const [l, t = ""] = s.split(":"), a = 'name="f'.concat(i, '"'), o = t.startsWith("s=") ? t.slice(2).split("|") : t === "b" ? BB.map((b) => b[0]) : null;
+  if (t === "i") return "<label>".concat(l, "<input ").concat(a, ' type="file" accept="image/*"></label>');
+  return "<label>".concat(l).concat(t === "p" ? " (une par ligne)" : "").concat(o ? "<select ".concat(a, ">").concat(o.map((q) => "<option ".concat(q === v ? "selected" : "", ">").concat(q, "</option>")).join(""), "</select>") : t === "a" || t === "p" ? "<textarea ".concat(a, ">").concat(esc(v), "</textarea>") : "<input ".concat(a, ' type="').concat({ d: "date", n: "number", h: "time" }[t] || "text", '" step="any" value="').concat(esc(v != null ? v : t === "d" ? iso() : ""), '" ').concat(i ? "" : "required", ">"), "</label>");
+}
+function item(k, x) {
+  const F = T[k][1], p = F.some((s) => s.endsWith(":p")) ? prog(k, x) : null;
+  const body2 = x.v.map((v, i) => {
+    if (!i || !v || F[i].endsWith(":p")) return "";
+    const l = F[i].split(":")[0];
+    if (F[i].endsWith(":i")) return /^data:image\//.test(v) ? '<img class="pic" alt="'.concat(esc(x.v[0]), '" src="').concat(esc(v), '">') : "";
+    return /^https?:\/\//.test(v) ? '<a class="btn" href="'.concat(esc(v), '" target="_blank" rel="noopener">Ouvrir le lien</a> ') : '<div class="mut">'.concat(l, " : ").concat(esc(v), "</div>");
+  }).join("");
+  return '<div class="c">'.concat(k === "books" ? '<div class="cover" style="background:var('.concat(["--slate", "--slate", "--line"][x.v[0].length % 3], ')">').concat(esc(x.v[0][0]), "</div>") : "", "<h3>").concat(isDone(k, x) ? "✦ " : "").concat(esc(x.v[0]), "</h3>").concat(body2).concat(p !== null ? bar(p) + '<div class="mut">'.concat(p, " %</div>") + steps(k, x).map((s, i) => '<label class="ck"><input type="checkbox" data-s="'.concat(k, "|").concat(x.id, "|").concat(i, '" ').concat(x.ok[i] ? "checked" : "", ">").concat(esc(s), "</label>")).join("") : "").concat(k === "vision" ? '<button data-mv="'.concat(x.id, '|-1" aria-label="Reculer">‹</button> <button data-mv="').concat(x.id, '|1" aria-label="Avancer">›</button>') : "", '<div class="row">').concat(k === "rem" ? '<a class="btn" target="_blank" rel="noopener" href="'.concat(gcal(x), '">Ajouter à Google Agenda</a>') : "", '<span><button data-edit="').concat(k, "|").concat(x.id, '">Modifier</button> <button data-del="').concat(k, "|").concat(x.id, '">').concat(del === x.id ? "Confirmer ?" : "Supprimer", "</button></span></div></div>");
+}
+function section(k) {
+  const e = edit && edit.k === k, x = e && C(k).find((y) => y.id === edit.id);
+  return '<section class="c" data-k="'.concat(k, '"><div class="row"><h2>').concat(T[k][0], '</h2><button class="go" data-new="').concat(k, '">Ajouter</button></div>').concat(extra(k)).concat(e ? '<form data-k="'.concat(k, '">').concat(T[k][1].map((s, i) => input(s, x == null ? void 0 : x.v[i], i)).join(""), '<button class="go">Enregistrer</button> <button type="button" data-cancel>Annuler</button></form>') : "").concat(C(k).length ? '<div class="'.concat(k === "vision" ? "board" : "list", '">').concat(C(k).filter((y) => k !== "vision" || !cat || y.v[2] === cat).map((y) => item(k, y)).join(""), "</div>") : '<p class="mut">Rien pour l’instant. Touche « Ajouter » pour commencer.</p>', "</section>");
+}
+function stats() {
+  const R = (n, ks) => {
+    const a = ks.flatMap((k) => C(k).map((x) => {
+      var _a;
+      return (_a = prog(k, x)) != null ? _a : isDone(k, x) ? 100 : 0;
+    }));
+    return [n, a.length ? Math.round(sum(a, (v) => v) / a.length) : null];
+  };
+  const h = C("habits");
+  return [R("Objectifs", ["goals"]), ["Habitudes (30 j)", h.length ? pct(sum(h, (x) => lastN(x.id, 30)), h.length * 30) : null], R("Versets", ["verses"]), R("Devoirs et examens", ["school"]), R("Certifications", ["certs"]), R("Anglais", ["en"]), R("Coréen", ["ko"]), R("Carla Paper", ["projects", "site", "biz"]), ["Épargne", C("buys").length ? pct(sum(C("buys"), (x) => x.v[2]), sum(C("buys"), (x) => x.v[1])) : null], R("Challenges", ["chal"])];
+}
+const global = () => {
+  const a = stats().filter((x) => x[1] !== null);
+  return a.length ? Math.round(sum(a, (x) => x[1]) / a.length) : 0;
+};
+const count = (k) => C(k).filter((x) => isDone(k, x)).length;
+function badges() {
+  const acts = Object.values(S.d).some((d) => Object.values(d).some(Boolean));
+  return [["🌱 First Step", acts || count("goals")], ["👑 Consistency Queen", C("habits").some((h) => streak(h.id) >= 7)], ["📚 Book Lover", count("books") >= 3], ["🗺 Language Explorer", count("en") + count("ko") >= 20], ["🎓 Academic Excellence", C("grades").some((x) => +x.v[1] >= 80)], ["✂ Entrepreneur Mindset", count("projects")], ["✎ Creative Mind", C("vision").length >= 5], ["◈ Financial Growth", C("money").some((x) => x.v[2] === "Épargne")], ["⚑ Challenge Accepted", count("chal")]];
+}
+const earned = () => {
+  S.badges = S.badges || {};
+  badges().forEach(([n, v]) => {
+    if (v && !S.badges[n]) S.badges[n] = iso();
+  });
+};
+const Q = ["Un pas fidèle vaut mieux qu’un grand élan oublié.", "Tu peux recommencer aujourd’hui.", "La constance se construit une journée à la fois.", "Fais-le doucement, mais fais-le.", "Le courage grandit quand on s’en sert.", "Prends soin de ce qui t’est confié.", "Apprendre, c’est déjà avancer."];
+const due = () => {
+  const d = (/* @__PURE__ */ new Date()).getDay(), n = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"][d];
+  return C("rem").filter((x) => x.v[4] === "Oui" && (x.v[2] === "Tous les jours" || x.v[2] === n || x.v[2] === "Semaine" && d % 6 || x.v[2] === "Week-end" && !(d % 6)));
+};
+const flower = '<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#AEB9C8" stroke-width="2">'.concat([0, 60, 120, 180, 240, 300].map((r) => '<ellipse cx="50" cy="27" rx="10" ry="21" transform="rotate('.concat(r, ' 50 50)"/>')).join(""), '<circle cx="50" cy="50" r="8" fill="#DCE5EF"/></svg>');
+const NOTE = { vision: "ce que je vois, je le construis", god: "un moment avec Lui", school: "comprendre, puis retenir", lang: "hello · 안녕하세요", paper: "mon atelier créatif", money: "chaque gourde a sa place", grow: "petit à petit", health: "prendre soin de moi", social: "des liens qui élèvent", books: "entre les pages", chal: "oser essayer", rem: "pour ne rien oublier", stats: "Look how far you’ve come.", data: "bien à l’abri" };
+const lines = (a, n = 4) => a.slice(0, n).map((x) => "<div>✧ ".concat(esc(x.v[0]), "</div>")).join("") || '<p class="mut">À toi de l’écrire.</p>';
+const go = (p, t) => '<button data-p="'.concat(p, '">').concat(t, "</button>");
+function home() {
+  const n = /* @__PURE__ */ new Date(), Y = n.getFullYear(), el = Y < 2027 ? 0 : Y > 2027 ? 365 : Math.round((new Date(Y, n.getMonth(), n.getDate()) - new Date(Y, 0, 0)) / 864e5), g = C("goals").filter((x) => !isDone("goals", x)), p = global(), imgs = C("vision").filter((x) => /^data:image/.test(x.v[3])).slice(0, 3);
+  const W = (t, b, c = "paper") => '<div class="c '.concat(c, '"><h3>').concat(t, "</h3>").concat(b, "</div>");
+  return '<header class="hero"><h1>MY 2027</h1><h2><i>Becoming Her</i></h2><p>Daraly Carla Lezin</p><p class="hand">Une année pour grandir, apprendre, construire et devenir.</p>'.concat(imgs.length ? '<div class="collage">'.concat(imgs.map((x) => '<img alt="'.concat(esc(x.v[0]), '" src="').concat(esc(x.v[3]), '">')).join(""), "</div>") : go("vision", "Composer mon vision board"), '</header>\n<p class="hand">').concat(n.getHours() < 18 ? "Bonjour" : "Bonsoir", " Daraly, nous sommes ").concat(n.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }), ".</p>\n").concat(W("Today’s Focus", lines(g.filter((x) => x.v[2] === "Grande")) + go("grow", "Gérer mes priorités"), "mist"), '\n<div class="duo">').concat(W("Mes habitudes", checks(["Spirituel", "À construire", "À abandonner"])), "<div>").concat(W("Mon année", '<div class="ring" style="--p:'.concat(p, '"><b>').concat(p, '%</b></div><p class="mut">Progression enregistrée</p>'), "mist")).concat(W("Rappels", due().map((x) => "<div>☾ ".concat(esc(x.v[1]), " ").concat(esc(x.v[0]), "</div>")).join("") || '<p class="mut">Rien aujourd’hui.</p>'), "</div></div>\n").concat(W("My Year at a Glance", '<div class="year">'.concat([..."JFMAMJJASOND"].map((l, i) => {
+    const k = "2027-" + String(i + 1).padStart(2, "0"), c = Object.keys(S.d).filter((d) => d.startsWith(k)).reduce((t, d) => t + Object.values(S.d[d]).filter(Boolean).length, 0);
+    return "<span>".concat(l, "<br><b>").concat(c, "</b></span>");
+  }).join(""), '</div><p class="mut">Activités cochées par mois · ').concat(el, " jours écoulés, ").concat(365 - el, " restants</p>").concat(bar(pct(el, 365))), "mist"), "\n").concat(W("Calendrier", cal(Object.keys(S.d).filter((d) => Object.values(S.d[d]).some(Boolean)))), '\n<div class="duo">').concat(W("Projets en cours", lines(C("projects").filter((x) => !isDone("projects", x))), "mist")).concat(W("Challenges", lines(C("chal").filter((x) => !isDone("chal", x)))), '</div>\n<p class="hand">« ').concat(Q[n.getDate() % Q.length], " »</p>").concat(section("wins"));
+}
+function vision() {
+  return '<div class="row">'.concat(["", ...CATS.split("|")].map((c) => '<button class="'.concat(c === cat ? "on" : "", '" data-cat="').concat(c, '">').concat(c || "Tout", "</button>")).join(""), "</div>").concat(cat ? '<div class="c mist"><h3>Objectifs : '.concat(cat, "</h3>").concat(lines(C("goals").filter((x) => x.v[1] === cat), 50)).concat(go("grow", "Ajouter un objectif"), "</div>") : "").concat(section("vision"));
+}
+function body() {
+  if (page === "home") return home();
+  if (page === "vision") return vision();
+  if (page === "data") return '<div class="c"><h2>Mes données</h2><p>Tout reste dans le navigateur de cet appareil : pas de compte, aucune synchronisation entre appareils. Fais une sauvegarde chaque semaine.'.concat(S.backup ? " Dernière : " + S.backup + "." : "", '</p><button class="go" data-export>Copier ma sauvegarde</button><label>Sauvegarde (colle-la dans Google Keep ou un e-mail à toi-même ; pour restaurer, colle-la ici)<textarea id="bk"></textarea></label><button data-import>Restaurer (remplace tout)</button><h3 style="margin-top:14px">Notifications</h3><p class="mut">').concat("Notification" in window ? "Autorisation actuelle : " + Notification.permission + ". Elles ne peuvent partir que si l’application est ouverte." : "Ce navigateur ne les propose pas ici. Utilise Google Agenda depuis « Rappels ».", "</p><button data-notif>Activer et tester</button></div>");
+  let h = "";
+  if (page === "god") h = '<div class="c" style="background:var(--slate)"><h2>Mon rendez-vous avec Dieu</h2>'.concat(bar(pct(C("habits").filter((x) => x.v[1] === "Spirituel" && hit(x.id, iso())).length, C("habits").filter((x) => x.v[1] === "Spirituel").length)), '<p class="mut">Activités réalisées aujourd’hui. Cette semaine : ').concat(sum(C("habits").filter((x) => x.v[1] === "Spirituel"), (x) => lastN(x.id, 7)), " activités cochées.</p>").concat(checks(["Spirituel"]), "</div>");
+  if (page === "grow") h = '<div class="c"><h2>Habitudes à construire</h2>'.concat(checks(["À construire"]), '</div><div class="c" style="background:var(--slate)"><h2>Habitudes à abandonner</h2><p>Coche les jours où tu as tenu bon.</p>').concat(checks(["À abandonner"]), "</div>");
+  if (page === "stats") {
+    const m = iso().slice(0, 7);
+    h = '<div class="c"><h2>LOOK HOW FAR YOU\'VE COME.</h2><p>Aujourd’hui : '.concat(Object.values(S.d[iso()] || {}).filter(Boolean).length, " activités cochées<br>Ce mois : ").concat(Object.keys(S.d).filter((d) => d.startsWith(m)).reduce((t, d) => t + Object.values(S.d[d]).filter(Boolean).length, 0), " coches · ").concat(Object.values(chaps()).filter((d) => d == null ? void 0 : d.startsWith(m)).length, " chapitres bibliques</p>").concat(stats().map(([n, v]) => v === null ? '<div class="mut">'.concat(n, " : pas encore de données</div>") : "<div>".concat(n, " : ").concat(v, " %</div>").concat(bar(v))).join(""), "<p>✦ ").concat(count("goals"), " objectifs · ⚑ ").concat(count("chal"), " challenges · 📚 ").concat(count("books"), " livres · 🎓 ").concat(count("certs"), " certificats · ✂ ").concat(count("projects"), " projets · ◈ ").concat(sum(C("money").filter((x) => x.v[2] === "Épargne"), (x) => x.v[1]), " ").concat(esc(S.cfg.dev), ' épargnés</p></div><div class="c"><h2>Mes réussites</h2>').concat(["goals", "books", "certs", "chal", "projects", "moments", "wins"].flatMap((k) => C(k).filter((x) => k === "moments" || k === "wins" || isDone(k, x))).map((x) => "<div>✦ ".concat(esc(x.v[0]), "</div>")).join(""), '<button data-recap>Copier mon récap</button></div><div class="c paper"><h2>Mes stickers et badges</h2>').concat(badges().map(([n]) => {
+      var _a, _b;
+      return '<div class="badge '.concat(((_a = S.badges) == null ? void 0 : _a[n]) ? "" : "off", '">').concat(n, "<br>").concat(((_b = S.badges) == null ? void 0 : _b[n]) || "à débloquer", "</div>");
+    }).join(""), "</div>");
+  }
+  return h + P.find((p) => p[0] === page)[2].map(section).join("");
+}
+function view() {
+  const p = P.find((p2) => p2[0] === page);
+  return page === "home" ? home() : '<header class="cover-p"><div><h1>'.concat(p[1].slice(p[1].indexOf(" ") + 1), '</h1><span class="hand">').concat(NOTE[page] || "", "</span></div>").concat(flower, "</header>") + body();
+}
+function render() {
+  earned();
+  document.getElementById("nav").innerHTML = P.map((p) => '<button class="'.concat(p[0] === page ? "on" : "", '" data-p="').concat(p[0], '">').concat(p[1], "</button>")).join("");
+  document.getElementById("m").innerHTML = (ok ? "" : '<p class="c">Stockage indisponible : tes saisies ne seront pas conservées.</p>') + view();
+}
+function toast(t) {
+  const e = document.getElementById("msg");
+  e.textContent = t;
+  e.style.display = "block";
+  clearTimeout(e.t);
+  e.t = setTimeout(() => e.style.display = "none", 5e3);
+}
+function party() {
+  const x = document.getElementById("fx");
+  x.innerHTML = [...Array(24)].map((_, i) => '<span style="left:'.concat(Math.random() * 95, "%;animation-delay:").concat(Math.random() / 2, 's">').concat(["✦", "❦", "✧", "☾", "✦"][i % 5], "</span>")).join("");
+  toast("Bravo Daraly, un pas de plus !");
+  setTimeout(() => x.innerHTML = "", 2800);
+}
+document.addEventListener("click", (e) => {
+  var _a, _b;
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.cat !== void 0) cat = d.cat;
+  else if (d.mo) mo += +d.mo;
+  else if (d.day) sel = d.day;
+  else if (d.mv) {
+    const [id, s] = d.mv.split("|"), a = C("vision"), l = a.filter((y2) => !cat || y2.v[2] === cat), x = l.find((y2) => y2.id === id), y = l[l.indexOf(x) + +s];
+    if (y) {
+      const i = a.indexOf(x), j = a.indexOf(y);
+      [a[i], a[j]] = [y, x];
+      save();
+    }
+  } else if ("recap" in d) {
+    (_a = navigator.clipboard) == null ? void 0 : _a.writeText(document.getElementById("m").innerText).then(() => toast("Récap copié."), () => toast("Copie impossible ici."));
+    return;
+  } else if (d.p) {
+    page = d.p;
+    edit = quiz = null;
+    scrollTo(0, 0);
+  } else if (d.new) edit = { k: d.new };
+  else if ("cancel" in d) edit = null;
+  else if (d.edit) {
+    const [k, id] = d.edit.split("|");
+    edit = { k, id };
+  } else if (d.del) {
+    const [k, id] = d.del.split("|");
+    if (del === id) {
+      S.c[k] = C(k).filter((x) => x.id !== id);
+      del = null;
+      save();
+    } else del = id;
+  } else if (d.quiz) {
+    const k = d.quiz, a = C(k);
+    if (!a.length) return toast("Ajoute d’abord un élément.");
+    const x = a[Math.random() * a.length | 0];
+    let front, back;
+    if (k === "verses") {
+      const inv = Math.random() < 0.5;
+      front = inv ? "Quel est la référence (livre, chapitre, verset) ? « " + x.v[1] + " »" : "Récite " + x.v[0];
+      back = inv ? x.v[0] : x.v[1];
+    } else {
+      front = x.v[0];
+      back = x.v[2] || "(aucune traduction notée)";
+    }
+    quiz = { k, id: x.id, front, back };
+  } else if ("show" in d) quiz.show = 1;
+  else if ("save30" in d) {
+    C("chal").push({ id: "c" + Date.now(), v: ["Épargner pendant 30 jours", "Mettre un petit montant de côté chaque jour", "30 jours d’épargne", iso(), "", "30", ""], ok: {} });
+    save();
+  } else if ("export" in d) {
+    S.backup = iso();
+    save();
+    const t = document.getElementById("bk");
+    t.value = JSON.stringify(S);
+    t.select();
+    (_b = navigator.clipboard) == null ? void 0 : _b.writeText(t.value).then(() => toast("Sauvegarde copiée."), () => toast("Copie le texte sélectionné."));
+    return;
+  } else if ("import" in d) {
+    try {
+      const o = JSON.parse(document.getElementById("bk").value);
+      if (!o.c || !o.d || !o.cfg || !Object.values(o.c).every((a) => Array.isArray(a) && a.every((x) => /^\w+$/.test(x.id) && Array.isArray(x.v) && x.ok)) || !confirm2()) throw 0;
+      S = o;
+      save();
+      toast("Données restaurées.");
+    } catch (_) {
+      return toast("Cette sauvegarde n’est pas valide : colle le texte en entier.");
+    }
+  } else if ("notif" in d) {
+    try {
+      Notification.requestPermission().then((p) => {
+        if (p === "granted") {
+          navigator.serviceWorker.ready.then((r) => r.showNotification("MY 2027", { body: "Notification de test" }));
+          toast("Test envoyé. S’il n’apparaît pas, utilise Google Agenda.");
+        } else toast("Autorisation non accordée.");
+      }).catch(() => toast("Notifications indisponibles ici."));
+    } catch (_) {
+      toast("Notifications indisponibles ici : utilise Google Agenda.");
+    }
+    return;
+  } else return;
+  render();
+});
+document.addEventListener("change", (e) => {
+  const t = e.target, d = t.dataset;
+  if (d.h) {
+    day()[d.h] = t.checked;
+    if (t.checked) party();
+  } else if (d.s) {
+    const [k, id, i] = d.s.split("|"), x = C(k).find((y) => y.id === id);
+    x.ok[i] = t.checked;
+    day()["step" + id + i] = t.checked;
+    if (t.checked) party();
+  } else if (d.cfg) S.cfg[d.cfg] = t.value;
+  else return;
+  save();
+  render();
+});
+document.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fm = e.target, k = fm.dataset.k;
+  let x = C(k).find((y) => y.id === edit.id), v;
+  const was = x && isDone(k, x);
+  try {
+    v = await Promise.all(T[k][1].map(async (s, i) => {
+      const el = fm.elements["f" + i];
+      return s.endsWith(":i") ? el.files[0] ? shrink(el.files[0]) : (x == null ? void 0 : x.v[i]) || "" : el.value;
+    }));
+  } catch (_) {
+    return toast("Image illisible : essaie un JPG ou PNG.");
+  }
+  if (x) x.v = v;
+  else C(k).push(x = { id: k + Date.now(), v, ok: {} });
+  edit = null;
+  save();
+  if (!was && isDone(k, x)) party();
+  render();
+});
+let armed = 0;
+function confirm2() {
+  if (Date.now() - armed < 6e3) return true;
+  armed = Date.now();
+  setTimeout(() => toast("Touche encore « Restaurer » pour remplacer tes données."));
+  return false;
+}
+const shrink = (f2) => new Promise((y, n) => {
+  const i = new Image(), u = URL.createObjectURL(f2);
+  i.onload = () => {
+    const s = Math.min(1, 900 / Math.max(i.width, i.height)), c = document.createElement("canvas");
+    c.width = i.width * s;
+    c.height = i.height * s;
+    c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(u);
+    y(c.toDataURL("image/jpeg", 0.75));
+  };
+  i.onerror = n;
+  i.src = u;
+});
+let last = "";
+setInterval(() => {
+  const h = (/* @__PURE__ */ new Date()).toTimeString().slice(0, 5);
+  if (h === last) return;
+  last = h;
+  due().filter((x) => x.v[1] === h).forEach((x) => {
+    toast("🔔 " + x.v[0]);
+    try {
+      if (Notification.permission === "granted") navigator.serviceWorker.ready.then((r) => r.showNotification("MY 2027", { body: x.v[0] }));
+    } catch (_) {
+    }
+  });
+}, 15e3);
+(async () => {
+  try {
+    db = await openDB();
+    const o = await new Promise((y, n) => {
+      const q = db.transaction("s").objectStore("s").get("S");
+      q.onsuccess = () => y(q.result);
+      q.onerror = n;
+    });
+    if (o) S = o;
+  } catch (e) {
+    db = null;
+  }
+  ready = true;
+  seed();
+  save();
+  render();
+})();
+</script><script>var _a, _b;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+(_b = (_a = navigator.storage) == null ? void 0 : _a.persist) == null ? void 0 : _b.call(_a);
+</script>
+<script>document.addEventListener("click", function(e) {
+  if (!e.target.closest('[data-p="data"]') && !document.getElementById("bk")) return;
+  var t = document.getElementById("bk");
+  if (!t || document.getElementById("bkf")) return;
+  var b = document.createElement("div");
+  b.innerHTML = '<p><button id="bkf">Télécharger ma sauvegarde (fichier)</button></p><label>Choisir un fichier de sauvegarde, puis toucher « Restaurer »<input id="bki" type="file"></label>';
+  t.parentNode.parentNode.appendChild(b);
+  document.getElementById("bkf").onclick = function() {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
+    a.download = "my2027-sauvegarde.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  document.getElementById("bki").onchange = function() {
+    var r = new FileReader();
+    r.onload = function() {
+      t.value = r.result;
+    };
+    if (this.files[0]) r.readAsText(this.files[0]);
+  };
+});
+</script>
+</body></html>
